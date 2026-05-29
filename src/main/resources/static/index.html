@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>员工管理系统</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>员工管理系统</h2>
+            <div class="user-info" id="userInfo">
+                <span id="userName">未登录</span>
+            </div>
+        </div>
+        <nav class="menu" id="menu">
+        </nav>
+        <div class="logout-section">
+            <button class="btn-logout" onclick="logout()">退出登录</button>
+        </div>
+    </aside>
+
+    <main class="content">
+        <header class="content-header">
+            <h1 id="page-title">首页</h1>
+        </header>
+        <div class="content-body" id="content-body">
+            <div class="welcome-section">
+                <h2>欢迎使用员工管理系统</h2>
+                <p id="welcomeText">项目启动成功，所有接口可用</p>
+                <div class="stats-cards" id="statsCards">
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

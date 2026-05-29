@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>考勤管理系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .tab-container {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            color: #1a2332;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-login:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .error-message {
+            color: #ff4d4f;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 16px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            color: #52c41a;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 16px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .demo-tips {
+            margin-top: 24px;
+            padding: 16px;
+            background: #f0f2f5;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .demo-tips p {
+            margin-bottom: 8px;
+        }
+
+        .demo-tips p:last-child {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1>考勤管理系统</h1>
+            <p>欢迎使用，请登录或注册</p>
+        </div>
+
+        <div class="tab-container">
+            <div class="tab active" onclick="switchTab('login')">登录</div>
+            <div class="tab" onclick="switchTab('register')">注册</div>
+        </div>
+        
+        <!-- 登录表单 -->
+        <div class="tab-content active" id="loginTab">
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="empNo">工号</label>
+                    <input type="text" id="empNo" placeholder="请输入工号" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" placeholder="请输入密码" required>
+                </div>
+
+                <button type="submit" class="btn-login" id="loginBtn">登录</button>
+                
+                <div class="error-message" id="loginError"></div>
+            </form>
+        </div>
+
+        <!-- 注册表单 -->
+        <div class="tab-content" id="registerTab">
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regEmpNo">工号</label>
+                    <input type="text" id="regEmpNo" placeholder="请输入工号" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regEmpName">姓名</label>
+                    <input type="text" id="regEmpName" placeholder="请输入姓名" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regGender">性别</label>
+                    <select id="regGender">
+                        <option value="1">男</option>
+                        <option value="0">女</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="regPhone">联系电话</label>
+                    <input type="text" id="regPhone" placeholder="请输入联系电话">
+                </div>
+
+                <div class="form-group">
+                    <label for="regPassword">密码</label>
+                    <input type="password" id="regPassword" placeholder="请输入密码" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regConfirmPassword">确认密码</label>
+                    <input type="password" id="regConfirmPassword" placeholder="请再次输入密码" required>
+                </div>
+
+                <button type="submit" class="btn-login" id="registerBtn">注册</button>
+                
+                <div class="error-message" id="registerError"></div>
+                <div class="success-message" id="registerSuccess"></div>
+            </form>
+        </div>
+
+<!--        <div class="demo-tips">-->
+<!--            <p><strong>测试账号：</strong></p>-->
+<!--            <p>超级管理员：admin / admin123</p>-->
+<!--            <p>技术部经理：tech_manager / 123456</p>-->
+<!--            <p>人事经理：hr_manager / 123456</p>-->
+<!--            <p>市场部经理：market_manager / 123456</p>-->
+<!--            <p>财务经理：finance_manager / 123456</p>-->
+<!--            <p>普通员工：emp001-emp008 / 123456</p>-->
+<!--        </div>-->
+    </div>
+
+    <script>
+        console.log('首页已加载');
+        
+        function switchTab(tab) {
+            const tabs = document.querySelectorAll('.tab');
+            const contents = document.querySelectorAll('.tab-content');
+            
+            tabs.forEach(t => t.classList.remove('active'));
+            contents.forEach(c => c.classList.remove('active'));
+            
+            if (tab === 'login') {
+                tabs[0].classList.add('active');
+                document.getElementById('loginTab').classList.add('active');
+            } else {
+                tabs[1].classList.add('active');
+                document.getElementById('registerTab').classList.add('active');
+            }
+            
+            document.getElementById('loginError').classList.remove('show');
+            document.getElementById('registerError').classList.remove('show');
+            document.getElementById('registerSuccess').classList.remove('show');
+        }
+        
+        // 登录表单
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const empNo = document.getElementById('empNo').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const loginBtn = document.getElementById('loginBtn');
+            const errorMessage = document.getElementById('loginError');
+
+            console.log('准备登录 - 工号:', empNo);
+            
+            loginBtn.disabled = true;
+            loginBtn.textContent = '登录中...';
+            errorMessage.classList.remove('show');
+
+            const requestData = {
+                empNo: empNo,
+                password: password
+            };
+            
+            console.log('请求数据:', requestData);
+            
+            fetch('/huxijia/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(requestData)
+            })
+            .then(response => {
+                console.log('响应状态:', response.status);
+                return response.text().then(text => {
+                    console.log('响应内容:', text);
+                    try {
+                        return JSON.parse(text);
+                    } catch(e) {
+                        console.error('JSON解析失败:', e);
+                        return { code: -1, msg: '响应格式错误: ' + text };
+                    }
+                });
+            })
+            .then(data => {
+                console.log('解析后的数据:', data);
+                if (data.code === 200) {
+                    console.log('登录成功，用户信息:', data.data);
+                    localStorage.setItem('currentUser', JSON.stringify(data.data));
+                    window.location.href = '/index.html';
+                } else {
+                    console.error('登录失败:', data.msg);
+                    errorMessage.textContent = data.msg || '登录失败';
+                    errorMessage.classList.add('show');
+                }
+            })
+            .catch(error => {
+                console.error('登录错误:', error);
+                errorMessage.textContent = '网络错误: ' + error.message;
+                errorMessage.classList.add('show');
+            })
+            .finally(() => {
+                loginBtn.disabled = false;
+                loginBtn.textContent = '登录';
+            });
+        });
+
+        // 注册表单
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const empNo = document.getElementById('regEmpNo').value.trim();
+            const empName = document.getElementById('regEmpName').value.trim();
+            const gender = document.getElementById('regGender').value;
+            const phone = document.getElementById('regPhone').value.trim();
+            const password = document.getElementById('regPassword').value.trim();
+            const confirmPassword = document.getElementById('regConfirmPassword').value.trim();
+            const registerBtn = document.getElementById('registerBtn');
+            const errorMessage = document.getElementById('registerError');
+            const successMessage = document.getElementById('registerSuccess');
+
+            console.log('准备注册 - 工号:', empNo);
+            
+            registerBtn.disabled = true;
+            registerBtn.textContent = '注册中...';
+            errorMessage.classList.remove('show');
+            successMessage.classList.remove('show');
+
+            if (password !== confirmPassword) {
+                errorMessage.textContent = '两次输入的密码不一致';
+                errorMessage.classList.add('show');
+                registerBtn.disabled = false;
+                registerBtn.textContent = '注册';
+                return;
+            }
+
+            const requestData = {
+                empNo: empNo,
+                empName: empName,
+                gender: parseInt(gender),
+                phone: phone,
+                password: password,
+                roleId: 3, // 默认普通员工
+                status: 1
+            };
+            
+            console.log('请求数据:', requestData);
+            
+            fetch('/huxijia/employee/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(requestData)
+            })
+            .then(response => {
+                console.log('响应状态:', response.status);
+                return response.text().then(text => {
+                    console.log('响应内容:', text);
+                    try {
+                        return JSON.parse(text);
+                    } catch(e) {
+                        console.error('JSON解析失败:', e);
+                        return { code: -1, msg: '响应格式错误: ' + text };
+                    }
+                });
+            })
+            .then(data => {
+                console.log('解析后的数据:', data);
+                if (data.code === 200) {
+                    console.log('注册成功');
+                    successMessage.textContent = '注册成功！请登录';
+                    successMessage.classList.add('show');
+                    setTimeout(() => {
+                        switchTab('login');
+                        document.getElementById('empNo').value = empNo;
+                    }, 1500);
+                } else {
+                    console.error('注册失败:', data.msg);
+                    errorMessage.textContent = data.msg || '注册失败';
+                    errorMessage.classList.add('show');
+                }
+            })
+            .catch(error => {
+                console.error('注册错误:', error);
+                errorMessage.textContent = '网络错误: ' + error.message;
+                errorMessage.classList.add('show');
+            })
+            .finally(() => {
+                registerBtn.disabled = false;
+                registerBtn.textContent = '注册';
+            });
+        });
+    </script>
+</body>
+</html>

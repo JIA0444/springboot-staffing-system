@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.attendance.mapper.AttendanceMapper">
+
+    <select id="listAttendanceWithEmp" resultType="com.attendance.vo.AttendanceVO">
+        SELECT
+            a.*,
+            e.emp_name
+        FROM attendance a
+                 LEFT JOIN employee e ON a.emp_id = e.id
+    </select>
+
+    <select id="pageAttendanceWithEmp" resultType="com.attendance.vo.AttendanceVO">
+        SELECT
+            a.*,
+            e.emp_name
+        FROM attendance a
+                 LEFT JOIN employee e ON a.emp_id = e.id
+    </select>
+
+</mapper>

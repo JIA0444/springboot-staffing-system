@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.attendance.mapper.LeaveMapper">
+
+    <select id="listLeaveWithEmp" resultType="com.attendance.vo.LeaveVO">
+        SELECT
+        l.*,
+        e.emp_name
+        FROM `leave` l  <!-- 这里加反引号！！ -->
+        LEFT JOIN employee e ON l.emp_id = e.id
+    </select>
+
+</mapper>
